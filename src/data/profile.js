@@ -3,7 +3,7 @@ const profile = {
   name: 'Kevin Nguyen',
   role: 'Software Engineer',
   company: 'JPMorgan Chase',
-  email: 'an.nguyen1197@gmail.com',
+  email: 'kevin.at.nguyenn@gmail.com',
   photo: '/images/me.jpg',
   headline: 'I build software for markets.',
   intro:
@@ -13,7 +13,7 @@ const profile = {
   socials: [
     { label: 'GitHub', href: 'https://github.com/e76971072', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kevin-nguyen-222904127', icon: 'linkedin' },
-    { label: 'Email', href: 'mailto:an.nguyen1197@gmail.com', icon: 'email' },
+    { label: 'Email', href: 'mailto:kevin.at.nguyenn@gmail.com', icon: 'email' },
   ],
 };
 
