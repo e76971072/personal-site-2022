@@ -28,13 +28,12 @@ ESLint must stay on v9: `eslint-plugin-react` doesn't support v10 yet.
 - Content is data-driven. Edit `src/data/` rather than pages: `profile.js` (name, intro, socials; no résumé PDF, it's on request),
   `projects.js` (the `featured: true` entry renders as the large card on Home and Projects), `resume/*.js`,
   and `about.md`, which is imported with Vite's `?raw` and rendered by `react-markdown`.
-- Styling is one file, `src/styles.css`, in a Swiss-grid style: paper background, ink type, 1px rules, square
-  corners, one accent (`--accent`), and no gradients or shadows. Sections use a 12-column grid. Ruled cell grids
-  (stats, projects, skills, courses, contact) draw their lines with a 1px `gap` over a `var(--line)` background.
-  Light is the default theme (tokens on `:root`); `html[data-theme="dark"]` overrides them. The toggle in
+- Styling is one file, `src/styles.css`, in a bento/product-page style: gray canvas, white rounded cards
+  (`--radius`, `--shadow`), one blue accent (`--accent`). The home hero is a 12-column `.bento` grid of cards
+  (intro, photo, stats, DeltaDesk preview) in `pages/Home.jsx`. Light is the default theme (tokens on `:root`); `html[data-theme="dark"]` overrides them. The toggle in
   `Layout.jsx` saves the choice to `localStorage`, and an inline script in `index.html` applies it before first
-  paint. Use `rgba(var(--ink), a)` for tints so they work in both themes. Fonts are Inter Tight and Geist Mono from
-  Google Fonts, and `Layout.jsx` draws the faint 12-column background lines.
+  paint. Use `rgba(var(--ink), a)` for tints so they work in both themes. Fonts are Inter and Geist Mono from
+  Google Fonts. The `.bg` column lines rendered by `Layout.jsx` are hidden in this style.
   Elements with class `reveal` start hidden and fade in when `useReveal` in `Layout.jsx` sees them scroll into
   view, so new sections need that class to animate.
 - DeltaDesk's `learning` field in `projects.js` drives `components/LearningHub.jsx`, the course grid under the

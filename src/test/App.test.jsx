@@ -28,6 +28,6 @@ describe('routes', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: 'DeltaDesk' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: 'DeltaDesk' }).length).toBeGreaterThan(0);
   });
 });

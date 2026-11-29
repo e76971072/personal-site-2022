@@ -20,7 +20,7 @@ export function BrowserFrame({ src, url }) {
 }
 
 export function FeaturedProject({ project }) {
-  const { title, year, status, tagline, desc, highlights, tags, image, links } = project;
+  const { title, year, status, tagline, desc, highlights, image, links } = project;
   const primary = links?.[0];
   const host = primary ? new URL(primary.href).host : '';
 
@@ -39,9 +39,6 @@ export function FeaturedProject({ project }) {
             <li key={h}><Icon name="check" size={16} />{h}</li>
           ))}
         </ul>
-        <ul className="tags">
-          {tags.map((t) => <li key={t}>{t}</li>)}
-        </ul>
         <div className="featured-actions">
           {links.map((l, i) => (
             <a
@@ -58,14 +55,18 @@ export function FeaturedProject({ project }) {
       </div>
       <div className="featured-media">
         <div className="featured-glow" aria-hidden="true" />
-        <BrowserFrame src={image} url={host} />
+        {primary ? (
+          <a href={primary.href} target="_blank" rel="noreferrer" className="featured-link" aria-label={`Open ${title}`}>
+            <BrowserFrame src={image} url={host} />
+          </a>
+        ) : <BrowserFrame src={image} url={host} />}
       </div>
     </article>
   );
 }
 
 export default function ProjectCard({ project }) {
-  const { title, year, tagline, desc, tags, image, links } = project;
+  const { title, year, tagline, desc, image, links } = project;
   const primary = links?.[0];
 
   return (
@@ -87,9 +88,6 @@ export default function ProjectCard({ project }) {
         </h3>
         <p className="project-tagline">{tagline}</p>
         <p className="muted project-desc">{desc}</p>
-        <ul className="tags">
-          {tags.map((t) => <li key={t}>{t}</li>)}
-        </ul>
       </div>
     </article>
   );

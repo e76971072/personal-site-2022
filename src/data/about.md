@@ -2,7 +2,7 @@ I'm a senior software engineer at **JPMorgan Chase**, building scalable data pip
 
 Along the way I've learned as much about people as about code: how to collaborate across teams, manage expectations, and build relationships with the clients who rely on what we ship.
 
-Outside work I build **[DeltaDesk](https://deltadesks.com)**, an analytics and quantitative research platform with free courses for investors at every level. I earned my M.S. in Computer Science from the **University of Illinois Urbana-Champaign** in December 2025, and my B.S. in Computer Science from **UTSA**.
+Outside work I build **[DeltaDesk](https://deltadesks.com)**, an analytics and quantitative research platform with free courses for investors at every level. I earned my M.S. in Computer Science from the **University of Illinois at Urbana-Champaign** in December 2025, and my B.S. in Computer Science from **UTSA**.
 
 ## Things I enjoy
 

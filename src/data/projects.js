@@ -17,7 +17,6 @@ const projects = [
       'AI deep research: fundamentals, SEC filings, DCF and comps valuation, written up as an analyst-style report',
       'Portfolio analytics across Schwab, tastytrade and IBKR, with risk dashboards and stress tests',
     ],
-    tags: ['React', 'Vite', 'D3', 'FastAPI', 'Python', 'PostgreSQL', 'AWS', 'Databricks', 'LLMs'],
     image: '/images/projects/deltadesk-portfolio.png',
     links: [
       { label: 'Visit deltadesks.com', href: 'https://deltadesks.com' },
@@ -25,6 +24,10 @@ const projects = [
     ],
     // Product tour under the featured card. Screenshots from the tradelog repo (demo data only).
     screens: [
+       { tab: 'NewsDesk', src: '/images/projects/deltadesk/newsdesk.png', title: 'Market news, tagged for what matters',
+        caption: 'A live news wire with AI sentiment and impact scores on every story, and the Daily Delta briefing on what moved markets.' },
+              { tab: 'AI assistant', src: '/images/projects/deltadesk/backtest-assistant.png', title: 'Describe a strategy in plain English',
+        caption: 'The AI assistant turns your idea into a backtest plan, asks about anything missing and runs it for you.' },
       { tab: 'Backtesting', src: '/images/projects/deltadesk/backtest-chart.png', title: 'Backtest any idea on historical data',
         caption: 'Add indicators as entry and exit rules and see every simulated trade on the chart, colored by P&L.' },
       { tab: 'Equity curve', src: '/images/projects/deltadesk/backtest-equity.png', title: 'See how a strategy really performed',
@@ -33,10 +36,8 @@ const projects = [
         caption: 'Win rate, profit factor, fees and drawdown per account, with open trades priced live.' },
       { tab: 'Portfolio risk', src: '/images/projects/deltadesk/portfolio-risk.png', title: 'Understand the risk in your portfolio',
         caption: 'Beta-weighted exposure, Greeks, sector mix, stress tests and alerts in one view.' },
-      { tab: 'NewsDesk', src: '/images/projects/deltadesk/newsdesk.png', title: 'Market news, tagged for what matters',
-        caption: 'A live news wire with AI sentiment and impact scores on every story, and the Daily Delta briefing on what moved markets.' },
-      { tab: 'AI assistant', src: '/images/projects/deltadesk/backtest-assistant.png', title: 'Describe a strategy in plain English',
-        caption: 'The AI assistant turns your idea into a backtest plan, asks about anything missing and runs it for you.' },
+     
+
       { tab: 'Free courses', src: '/images/projects/deltadesk/course.png', title: 'Learn the markets for free',
         caption: 'Self-paced courses with worked examples and a short quiz in every lesson. No sign-up needed.' },
     ],
@@ -70,7 +71,6 @@ const projects = [
     desc:
       'A platform that helps retail traders test their strategies and weigh risk against reward '
       + 'before entering a trade.',
-    tags: ['React', 'Python', 'Docker'],
     image: '/images/PL.png',
     links: [{ label: 'Code', href: 'https://github.com/e76971072/Trade-Smarter-Platform' }],
   },
@@ -79,7 +79,6 @@ const projects = [
     year: '2020',
     tagline: 'Live map of the pandemic.',
     desc: 'Tracks the spread of COVID-19 across the world and the United States.',
-    tags: ['JavaScript', 'React'],
     image: '/images/project-covid.png',
     links: [{ label: 'Code', href: 'https://github.com/e76971072/COVID-19-SPREAD' }],
   },
@@ -89,7 +88,6 @@ const projects = [
     tagline: 'Online grocery store for college students.',
     desc:
       'A one-stop grocery shop with a catalog for everyday needs, built to help UTSA students eat healthier.',
-    tags: ['PHP', 'JavaScript', 'SCSS'],
     image: 'https://github.com/e76971072/RowdyCart-User-Interface/blob/master/img/Cart-checkout-view.png?raw=true',
     links: [{ label: 'Code', href: 'https://github.com/e76971072/RowdyCart-User-Interface' }],
   },
@@ -98,7 +96,6 @@ const projects = [
     year: '2019',
     tagline: 'User-rated bathroom reviews.',
     desc: 'Your go-to app for user-rated reviews of the best and worst bathrooms. UTSA team project.',
-    tags: ['Java'],
     image: '/images/Potty.png',
     links: [{ label: 'Code', href: 'https://github.com/UTSA-CS-3443/PotTYpicker' }],
   },
@@ -108,7 +105,6 @@ const projects = [
     tagline: 'Austin Hackathon 2018.',
     desc:
       'Suggests outfits by finding the dominant color of each clothing item and picking its complementary color.',
-    tags: ['JavaScript', 'HTML'],
     image: '/images/projects/complementary_app.jpeg',
     links: [{ label: 'Code', href: 'https://github.com/e76971072/AustinHackathon2018' }],
   },

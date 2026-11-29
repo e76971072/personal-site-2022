@@ -1,6 +1,6 @@
 const degrees = [
 	{
-		school: 'University of Illinois Urbana-Champaign',
+		school: 'University of Illinois at Urbana-Champaign',
 		degree: 'M.S. Computer Science',
 		link: 'https://cs.illinois.edu/',
 		year: '2023 - Dec 2025',

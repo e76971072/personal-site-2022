@@ -2,7 +2,7 @@
 
 Kevin Nguyen's portfolio, live at [kevindream.me](https://kevindream.me).
 
-Built with React 18, React Router and Vite. Plain CSS in a Swiss-grid style, light theme by default with a dark-mode toggle. Deployed to GitHub Pages.
+Built with React 18, React Router and Vite. Plain CSS in a bento, product-page style, light theme by default with a dark-mode toggle. Deployed to GitHub Pages.
 Originally forked from [mldangelo/personal-site](https://github.com/mldangelo/personal-site) (MIT).
 
 ## Requirements

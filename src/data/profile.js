@@ -8,7 +8,7 @@ const profile = {
   headline: 'I build software for markets.',
   intro:
     'Senior software engineer at JPMorgan Chase building scalable systems for financial services, '
-    + 'M.S. Computer Science graduate of UIUC, and the builder of DeltaDesk, '
+    + 'M.S. Computer Science graduate of the University of Illinois at Urbana-Champaign, and the builder of DeltaDesk, '
     + 'an analytics and quantitative research platform for every investor.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/e76971072', icon: 'github' },
