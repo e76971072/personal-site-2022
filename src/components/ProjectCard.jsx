@@ -1,66 +1,76 @@
 import Icon from './Icon';
 
 // Moves the hover spotlight to follow the pointer.
-function trackPointer(e) {
+export function trackPointer(e) {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
 }
 
-export function BrowserFrame({ src, url }) {
+export function BrowserFrame({ src, url, alt = '', eager = false }) {
   return (
     <div className="browser">
       <div className="browser-bar">
         <span className="browser-dots"><i /><i /><i /></span>
         <span className="browser-url">{url}</span>
       </div>
-      <img src={src} alt="" loading="lazy" />
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} />
     </div>
   );
 }
 
-export function FeaturedProject({ project }) {
+// The featured product: a two-column header, an optional screenshot and a feature grid.
+// `hideTitle` drops the product name when the surrounding section heading already shows it.
+export function FeaturedProject({ project, showImage = false, hideTitle = false }) {
   const { title, year, status, tagline, desc, highlights, image, links } = project;
-  const primary = links?.[0];
-  const host = primary ? new URL(primary.href).host : '';
+  const host = links?.[0] ? new URL(links[0].href).host : '';
 
   return (
-    <article className="featured reveal">
-      <div className="featured-text">
-        <div className="project-meta">
-          {status && <span className="badge"><span className="dot" />{status}</span>}
-          <span className="mono muted">{year}</span>
+    <article className="featured">
+      <header className="featured-head reveal">
+        <div className="featured-lead">
+          <div className="project-meta">
+            {status && <span className="badge"><span className="dot" />{status}</span>}
+            <span className="mono-caps muted">Since {year}</span>
+          </div>
+          {!hideTitle && <h2 className="featured-title">{title}</h2>}
+          <p className="featured-tagline">{tagline}</p>
         </div>
-        <h3 className="featured-title">{title}</h3>
-        <p className="featured-tagline">{tagline}</p>
-        <p className="muted">{desc}</p>
-        <ul className="checks">
-          {highlights.map((h) => (
-            <li key={h}><Icon name="check" size={16} />{h}</li>
-          ))}
-        </ul>
-        <div className="featured-actions">
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              className={`btn ${i === 0 ? 'btn--light' : 'btn--ghost'}`}
-            >
-              {l.label} <Icon name="external" size={15} />
-            </a>
-          ))}
+        <div className="featured-side">
+          <p className="featured-desc">{desc}</p>
+          <div className="featured-actions">
+            {links.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                className={`pill-btn${i === 0 ? ' pill-btn--solid' : ''}`}
+              >
+                {l.label} <Icon name="arrowUpRight" size={13} />
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="featured-media">
-        <div className="featured-glow" aria-hidden="true" />
-        {primary ? (
-          <a href={primary.href} target="_blank" rel="noreferrer" className="featured-link" aria-label={`Open ${title}`}>
-            <BrowserFrame src={image} url={host} />
-          </a>
-        ) : <BrowserFrame src={image} url={host} />}
-      </div>
+      </header>
+
+      {showImage && (
+        <div className="showcase reveal">
+          <div className="showcase-glow" aria-hidden="true" />
+          <BrowserFrame src={image} url={host} alt={`${title} portfolio dashboard`} />
+        </div>
+      )}
+
+      <ul className="feature-grid">
+        {highlights.map((h) => (
+          <li key={h.title} className="feature reveal" onPointerMove={trackPointer}>
+            <span className="feature-icon"><Icon name={h.icon} size={18} /></span>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </li>
+        ))}
+      </ul>
+
     </article>
   );
 }
@@ -70,13 +80,13 @@ export default function ProjectCard({ project }) {
   const primary = links?.[0];
 
   return (
-    <article className="card project-card reveal" onPointerMove={trackPointer}>
+    <article className="project-card reveal" onPointerMove={trackPointer}>
       <div className="project-media">
         <img src={image} alt="" loading="lazy" />
       </div>
       <div className="project-body">
         <div className="project-meta">
-          <span className="mono muted">{year}</span>
+          <span className="mono-caps muted">{year}</span>
         </div>
         <h3>
           {primary ? (

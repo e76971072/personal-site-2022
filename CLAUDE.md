@@ -28,14 +28,22 @@ ESLint must stay on v9: `eslint-plugin-react` doesn't support v10 yet.
 - Content is data-driven. Edit `src/data/` rather than pages: `profile.js` (name, intro, socials; no résumé PDF, it's on request),
   `projects.js` (the `featured: true` entry renders as the large card on Home and Projects), `resume/*.js`,
   and `about.md`, which is imported with Vite's `?raw` and rendered by `react-markdown`.
-- Styling is one file, `src/styles.css`, in a bento/product-page style: gray canvas, white rounded cards
-  (`--radius`, `--shadow`), one blue accent (`--accent`). The home hero is a 12-column `.bento` grid of cards
-  (intro, photo, stats, DeltaDesk preview) in `pages/Home.jsx`. Light is the default theme (tokens on `:root`); `html[data-theme="dark"]` overrides them. The toggle in
-  `Layout.jsx` saves the choice to `localStorage`, and an inline script in `index.html` applies it before first
-  paint. Use `rgba(var(--ink), a)` for tints so they work in both themes. Fonts are Inter and Geist Mono from
-  Google Fonts. The `.bg` column lines rendered by `Layout.jsx` are hidden in this style.
+- Styling is one file, `src/styles.css`, in a Swiss editorial style: warm paper canvas with a faint grid, huge
+  uppercase Inter Tight headlines (`--display`), small letter-spaced Geist Mono captions (`.mono-caps`), hairline
+  borders, square frames and outlined pill buttons (`.pill-btn`, `.pill-btn--solid`). Page content sits in `.frame`
+  (wide, `--pad` side padding). The home hero in `pages/Home.jsx` is two columns: role, tags and a wide photo frame
+  on the left; status, tagline and the big name on the right. Section labels follow the `NN/ Label` pattern.
+  `Layout.jsx` renders a fixed corner bar with the theme switch and a live clock. Apple-inspired touches sit on top:
+  a frosted header, system (SF) body font, rounded media with `--shadow-media`, a segmented control for the tour
+  tabs, an iOS-style theme switch, blue text links (`--link`), screenshots that grow in via CSS scroll-driven
+  animations, and `components/ScrollText.jsx`, a statement whose words light up as it scrolls by. Light is the default theme
+  (tokens on `:root`); `html[data-theme="dark"]` overrides them, the switch saves the choice to `localStorage`, and an
+  inline script in `index.html` applies it before first paint. Use `rgba(var(--ink), a)` for tints so they work in
+  both themes. Fonts are Inter, Inter Tight and Geist Mono from Google Fonts.
   Elements with class `reveal` start hidden and fade in when `useReveal` in `Layout.jsx` sees them scroll into
   view, so new sections need that class to animate.
+- DeltaDesk's `highlights` in `projects.js` are `{ icon, title, text }` objects rendered as the feature grid in
+  `FeaturedProject`; `icon` names come from `components/Icon.jsx`.
 - DeltaDesk's `learning` field in `projects.js` drives `components/LearningHub.jsx`, the course grid under the
   featured card. Course links are `https://deltadesks.com/blog/course/<slug>`; the catalog comes from
   `backend/data/blog/courses.json` in the tradelog repo.

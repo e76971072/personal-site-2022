@@ -27,7 +27,7 @@ export function EducationList() {
         <a key={d.school} href={d.link} target="_blank" rel="noreferrer" className="card edu-card reveal">
           <p className="mono muted">{d.year}</p>
           <h3>{d.degree}</h3>
-          <p className="muted">{d.school}</p>
+          <p className={`school school--${d.tone}`}>{d.school}</p>
         </a>
       ))}
     </div>

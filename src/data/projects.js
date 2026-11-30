@@ -11,11 +11,16 @@ const projects = [
       'A research platform that brings institutional-grade analytics to everyone, from first-time investors '
       + 'to quants: test ideas on historical data, analyze options and volatility, dig into companies with '
       + 'AI-assisted research, and learn the markets with free courses.',
+    // Feature grid under the DeltaDesk header. `icon` names come from components/Icon.jsx.
     highlights: [
-      'Quantitative backtesting on historical minute data. Describe an idea in plain English and AI turns it into a test',
-      'Options and volatility analytics: live chains, Greeks, gamma exposure and a 3D implied-volatility surface',
-      'AI deep research: fundamentals, SEC filings, DCF and comps valuation, written up as an analyst-style report',
-      'Portfolio analytics across Schwab, tastytrade and IBKR, with risk dashboards and stress tests',
+      { icon: 'chart', title: 'Backtesting',
+        text: 'Test ideas on historical minute data. Describe a strategy in plain English and AI turns it into a test.' },
+      { icon: 'layers', title: 'Options & volatility',
+        text: 'Live chains, Greeks, gamma exposure and a 3D implied-volatility surface.' },
+      { icon: 'search', title: 'AI company research',
+        text: 'Summarizes fundamentals and public filings into an easy-to-read overview.' },
+      { icon: 'pie', title: 'Portfolio analytics',
+        text: 'Syncs with your live brokerage accounts, with real-time risk dashboards and stress tests.' },
     ],
     image: '/images/projects/deltadesk-portfolio.png',
     links: [

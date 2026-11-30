@@ -13,8 +13,8 @@ export default function LearningHub({ learning }) {
           <h3>Research the markets with confidence, whatever your level</h3>
           <p className="muted">{intro}</p>
         </div>
-        <a href={courseUrl(courses[0].slug)} target="_blank" rel="noreferrer" className="btn btn--ghost">
-          Start learning <Icon name="arrowRight" size={15} />
+        <a href={courseUrl(courses[0].slug)} target="_blank" rel="noreferrer" className="pill-btn">
+          Start learning <Icon name="arrowUpRight" size={13} />
         </a>
       </div>
 

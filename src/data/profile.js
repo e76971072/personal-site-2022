@@ -5,7 +5,7 @@ const profile = {
   company: 'JPMorgan Chase',
   email: 'kevin.at.nguyenn@gmail.com',
   photo: '/images/me.jpg',
-  headline: 'I build software for markets.',
+  headline: 'I build fast, thoughtful software.',
   intro:
     'Senior software engineer at JPMorgan Chase building scalable systems for financial services, '
     + 'M.S. Computer Science graduate of the University of Illinois at Urbana-Champaign, and the builder of DeltaDesk, '

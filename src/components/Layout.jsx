@@ -7,7 +7,10 @@ const nav = [
   { to: '/projects', label: 'Work' },
   { to: '/resume', label: 'Experience' },
   { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ];
+
+const github = profile.socials.find((s) => s.icon === 'github');
 
 // Fade elements marked .reveal in as they scroll into view.
 function useReveal(pathname) {
@@ -31,7 +34,7 @@ function useReveal(pathname) {
 }
 
 // Light by default; the choice is remembered per browser.
-function ThemeToggle() {
+function ThemeSwitch() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
 
   const toggle = () => {
@@ -47,21 +50,42 @@ function ThemeToggle() {
   };
 
   return (
-    <button
-      type="button"
-      className="theme-btn"
-      onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-    >
-      <Icon name={dark ? 'sun' : 'moon'} size={16} />
+    <button type="button" className="switch" role="switch" aria-checked={dark} onClick={toggle}>
+      <span className="switch-track" aria-hidden="true"><span className="switch-knob" /></span>
+      <span className="switch-label">{dark ? 'Dark' : 'Light'}</span>
     </button>
   );
+}
+
+// "SAT 5:30 P.M" in the visitor's local time, refreshed every 20 seconds.
+function formatClock(d) {
+  const day = d.toLocaleDateString('en-US', { weekday: 'short' });
+  const h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  return `${day} ${h % 12 || 12}:${m} ${h < 12 ? 'A.M' : 'P.M'}`;
+}
+
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 20000);
+    return () => clearInterval(id);
+  }, []);
+  return <time className="clock" dateTime={now.toISOString()}>{formatClock(now)}</time>;
 }
 
 export default function Layout() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -70,29 +94,23 @@ export default function Layout() {
 
   return (
     <>
-      <div className="bg" aria-hidden="true">
-        <div className="container bg-cols">
-          {Array.from({ length: 12 }, (_, i) => <span key={i} />)}
-        </div>
-      </div>
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="nav-shell">
           <Link to="/" className="brand" onClick={close} aria-label={`${profile.name}, home`}>
-            <span className="brand-mark" aria-hidden="true" />
-            <span className="brand-name">{profile.name}</span>
-            <span className="brand-role mono">{profile.role}</span>
+            {profile.name.replace(' ', '')}
           </Link>
           <nav className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main">
             {nav.map((item) => (
               <NavLink key={item.to} to={item.to} onClick={close}>{item.label}</NavLink>
             ))}
           </nav>
-          <ThemeToggle />
-          <Link to="/contact" className="btn btn--sm btn--light nav-cta" onClick={close}>
-            Contact <Icon name="arrowUpRight" size={14} />
-          </Link>
+          {github && (
+            <a className="nav-chip" href={github.href} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <Icon name="github" size={15} /> GitHub
+            </a>
+          )}
           <button
             type="button"
             className="menu-btn"
@@ -100,7 +118,7 @@ export default function Layout() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
-            <Icon name={open ? 'close' : 'menu'} />
+            <span className={`burger${open ? ' is-open' : ''}`} aria-hidden="true"><i /><i /></span>
           </button>
         </div>
       </header>
@@ -110,37 +128,37 @@ export default function Layout() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="frame footer-inner">
           <p className="footer-name">{profile.name}</p>
           <div className="footer-cols">
             <div>
-              <p className="footer-label mono">Role</p>
-              <p>{profile.role}, {profile.company}</p>
-            </div>
-            <div>
-              <p className="footer-label mono">Index</p>
+              <p className="footer-label">Index</p>
               <ul className="footer-links">
                 {nav.map((item) => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}
-                <li><Link to="/contact">Contact</Link></li>
               </ul>
             </div>
             <div>
-              <p className="footer-label mono">Elsewhere</p>
+              <p className="footer-label">Elsewhere</p>
               <ul className="footer-links">
                 {profile.socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noreferrer">{s.label} <Icon name="arrowUpRight" size={13} /></a>
+                    <a href={s.href} target="_blank" rel="noreferrer">{s.label} <Icon name="arrowUpRight" size={12} /></a>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
         </div>
-        <div className="container footer-base mono">
+        <div className="frame footer-base">
           <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p>Built with React &amp; Vite</p>
+          <p>Design &amp; code by {profile.name.split(' ')[0]}</p>
         </div>
       </footer>
+
+      <div className="corner-bar">
+        <ThemeSwitch />
+        <Clock />
+      </div>
     </>
   );
 }

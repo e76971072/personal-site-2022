@@ -8,11 +8,19 @@ const ExternalLink = ({ href, children }) => (
   <a href={href} target="_blank" rel="noreferrer">{children}</a>
 );
 
+// Bold school names in about.md get their school color.
+const schoolTone = (text) => {
+  if (/Illinois/.test(text)) return 'school school--bold';
+  if (/UTSA|San Antonio/.test(text)) return 'school school--light';
+  return undefined;
+};
+const Strong = ({ children }) => <strong className={schoolTone(String(children))}>{children}</strong>;
+
 export default function About() {
   usePageTitle('About');
 
   return (
-    <div className="container page">
+    <div className="frame page">
       <header className="page-head reveal">
         <p className="eyebrow mono">About</p>
         <h1 data-testid="heading">About me</h1>
@@ -28,7 +36,7 @@ export default function About() {
           </figcaption>
         </figure>
         <div className="card card--pad prose reveal">
-          <Markdown components={{ a: ExternalLink }}>{about}</Markdown>
+          <Markdown components={{ a: ExternalLink, strong: Strong }}>{about}</Markdown>
         </div>
       </div>
     </div>

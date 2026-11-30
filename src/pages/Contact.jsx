@@ -6,7 +6,7 @@ export default function Contact() {
   usePageTitle('Contact');
 
   return (
-    <div className="container page">
+    <div className="frame page">
       <header className="page-head reveal">
         <p className="eyebrow mono">Contact</p>
         <h1 data-testid="heading">Get in touch</h1>
