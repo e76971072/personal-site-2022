@@ -2,6 +2,46 @@
 // `image` paths are relative to /public. `links` render as buttons on the card.
 const projects = [
   {
+    // Shown above DeltaDesk with its own product tour (`building: true` keeps it out of the earlier-work grid).
+    // Screenshots come from the Moneta repo and use a fake "Test User" household only.
+    title: 'Delta Budget',
+    building: true,
+    year: '2026',
+    status: 'Beta',
+    tagline: 'Every dollar, one calm place.',
+    desc:
+      'Delta Budget pulls your checking, credit cards and loans together through secure bank sync and shows '
+      + 'where your money goes. It forecasts your cash day by day, puts every bill and payday on a calendar, and '
+      + 'keeps transfers and loan payments out of your spending. It installs on your phone like an app, with '
+      + 'Face ID sign-in and notifications for new transactions.',
+    highlights: [
+      { icon: 'chart', title: 'Cash flow and forecast',
+        text: 'See money in versus money out by month, and your balance played forward 45 days with low-balance warnings.' },
+      { icon: 'layers', title: 'Every account in one place',
+        text: 'Read-only bank sync through Plaid or Teller brings checking, cards and loans together, with duplicates and transfers handled automatically.' },
+      { icon: 'pie', title: 'Spending that makes sense',
+        text: 'Categories, budgets and weekly, monthly or yearly recaps, with mortgage and loan payments shown separately from everyday spending.' },
+      { icon: 'search', title: 'Every transaction, explained',
+        text: 'Tap any total to see the transactions behind it, search by merchant, and fix a category in place.' },
+    ],
+    image: '/images/projects/delta-budget/dashboard.png',
+    links: [{ label: 'Visit deltabudget.com', href: 'https://deltabudget.com' }],
+    screens: [
+      { tab: 'Dashboard', src: '/images/projects/delta-budget/dashboard.png', title: 'Your money at a glance',
+        caption: 'Cash, net worth, spending and a 45-day cash forecast on one screen.' },
+      { tab: 'Cash flow', src: '/images/projects/delta-budget/cash-flow.png', title: 'Money in vs money out',
+        caption: 'Income, spending and what was left over, month by month.' },
+      { tab: 'Calendar', src: '/images/projects/delta-budget/bills-calendar.png', title: 'Bills calendar',
+        caption: 'Every bill and payday on the day it lands, with expected cash for each day.' },
+      { tab: 'Analytics', src: '/images/projects/delta-budget/analytics.png', title: 'Spending patterns',
+        caption: 'A year-long spending heatmap and category trends show where the money goes.' },
+      { tab: 'Recap', src: '/images/projects/delta-budget/recap.png', title: 'Monthly recap',
+        caption: 'A short story of each week, month or year: spent, earned and saved.' },
+      { tab: 'Debt payoff', src: '/images/projects/delta-budget/debt-payoff.png', title: 'Debt payoff planner',
+        caption: 'Drag a slider to see your debt-free date and the interest you save.' },
+    ],
+  },
+  {
     title: 'DeltaDesk',
     featured: true,
     year: '2026',

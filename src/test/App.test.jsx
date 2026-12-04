@@ -30,4 +30,14 @@ describe('routes', () => {
     );
     expect(screen.getAllByRole('heading', { name: 'DeltaDesk' }).length).toBeGreaterThan(0);
   });
+
+  it('shows the Delta Budget tour above DeltaDesk on the home page', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    const tours = screen.getAllByRole('tablist').map((t) => t.getAttribute('aria-label'));
+    expect(tours).toEqual(['Delta Budget screens', 'DeltaDesk screens']);
+  });
 });

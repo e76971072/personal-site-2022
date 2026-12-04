@@ -17,7 +17,8 @@ const tags = ['Python', 'React', 'Data systems'];
 export default function Home() {
   usePageTitle();
   const featured = projects.find((p) => p.featured);
-  const others = projects.filter((p) => !p.featured).slice(0, 3);
+  const building = projects.filter((p) => p.building);
+  const others = projects.filter((p) => !p.featured && !p.building).slice(0, 3);
   const [first, ...rest] = profile.name.split(' ');
 
   return (
@@ -76,15 +77,23 @@ export default function Home() {
         text="Good software disappears. You just notice that everything is fast, clear and does exactly what you expect. That's what I build, from data pipelines to the pixels on screen."
       />
 
-      <section className="section frame" id="work">
-        <SectionHead label="03/ Now building" title={featured.title} />
+      {building.map((p) => (
+        <section key={p.title} className="section frame" id="work">
+          <SectionHead label="03/ Now building" title={p.title} />
+          <FeaturedProject project={p} hideTitle />
+          <ProductTour screens={p.screens} url={new URL(p.links[0].href).host} name={p.title} />
+        </section>
+      ))}
+
+      <section className="section frame" id={building.length ? undefined : 'work'}>
+        <SectionHead label="04/ Now building" title={featured.title} />
         <FeaturedProject project={featured} showImage hideTitle />
-        {featured.screens && <ProductTour screens={featured.screens} url="deltadesks.com" />}
+        {featured.screens && <ProductTour screens={featured.screens} url="deltadesks.com" name={featured.title} />}
         {featured.learning && <LearningHub learning={featured.learning} />}
       </section>
 
       <section className="section frame">
-        <SectionHead label="04/ Earlier work" title="Projects">
+        <SectionHead label="05/ Earlier work" title="Projects">
           <Link to="/projects" className="pill-btn">
             All projects <Icon name="arrowUpRight" size={13} />
           </Link>
@@ -95,7 +104,7 @@ export default function Home() {
       </section>
 
       <section className="section frame">
-        <SectionHead label="05/ Experience" title="Where I've worked">
+        <SectionHead label="06/ Experience" title="Where I've worked">
           <Link to="/resume" className="pill-btn">
             Full résumé <Icon name="arrowUpRight" size={13} />
           </Link>
@@ -105,7 +114,7 @@ export default function Home() {
 
       <section className="section frame">
         <div className="cta reveal">
-          <p className="mono-caps muted">06/ Contact</p>
+          <p className="mono-caps muted">07/ Contact</p>
           <h2>Let&apos;s build something.</h2>
           <div className="cta-row">
             <p className="mono-caps muted">

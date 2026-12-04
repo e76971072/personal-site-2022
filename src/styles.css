@@ -266,6 +266,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ============ Product tour ============ */
 .tour { margin-top: clamp(64px, 8vw, 112px); padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.product-block + .product-block { margin-top: clamp(96px, 12vw, 160px); }
 .tour-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
 .tour-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .tour-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--segment); overflow-x: auto; scrollbar-width: none; max-width: 100%; }

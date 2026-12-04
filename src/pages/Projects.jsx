@@ -6,8 +6,9 @@ import projects from '../data/projects';
 
 export default function Projects() {
   usePageTitle('Work');
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  // Products in progress (Delta Budget, then DeltaDesk), each with its own tour.
+  const featured = projects.filter((p) => p.building || p.featured);
+  const rest = projects.filter((p) => !p.featured && !p.building);
 
   return (
     <div className="frame page">
@@ -19,9 +20,9 @@ export default function Projects() {
         </p>
       </header>
       {featured.map((p) => (
-        <div key={p.title}>
-          <FeaturedProject project={p} showImage />
-          {p.screens && <ProductTour screens={p.screens} url="deltadesks.com" />}
+        <div key={p.title} className="product-block">
+          <FeaturedProject project={p} showImage={!p.building} />
+          {p.screens && <ProductTour screens={p.screens} url={new URL(p.links[0].href).host} name={p.title} />}
           {p.learning && <LearningHub learning={p.learning} />}
         </div>
       ))}

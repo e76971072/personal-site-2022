@@ -55,5 +55,8 @@ ESLint must stay on v9: `eslint-plugin-react` doesn't support v10 yet.
   `public/_redirects` sends every path to `index.html` so deep links work.
 - DeltaDesk's `screens` field drives `components/ProductTour.jsx`, the tabbed screenshot tour between the featured
   card and the course grid. Its images live in `public/images/projects/deltadesk/`.
+- Delta Budget (`building: true` in `projects.js`) renders above DeltaDesk on Home and Projects with its own
+  `ProductTour` (pass `name` so each tour gets its own labels). Its screenshots live in
+  `public/images/projects/delta-budget/`, come from the Moneta repo and show a fake "Test User" household only.
 - The DeltaDesk card image and tour screenshots come from the separate tradelog repo (`frontend/public/docs-images/`). Those
   screenshots use demo data only.
